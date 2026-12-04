@@ -1,0 +1,40 @@
+import speech_recognition as sr 
+stt = sr.Recognizer ()
+with sr.Microphone() as source: 
+    stt.pause_threshold = 1
+    audio = stt.listen(source)
+
+
+text=stt.recognize_google( audio, language='fa-Ir')
+print (text)
+
+if text == 'لامپ روشن':
+   print ("lamp on") 
+
+if text == 'لامپ خاموش' :
+    print ("lamp off")
+
+if text == 'لباسشویی روشن' :
+    print ("cleaner on")
+
+if text == 'لباسشویی خاموش' :
+    print ("cleaner off")
+
+if text == 'در بسته' :
+    print ("door closed")
+
+if text == ' در باز' :
+    print ("door opened")
+
+if text == 'گاز روشن' :
+    print ("oven on")
+
+if text == 'گاز خاموش' :
+    print ("oven off")
+
+if text == 'کولر روشن' :
+    print ('airfane on')
+
+if text == 'کولر خاموش' :
+    print ("airfane off")
+
