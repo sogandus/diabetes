@@ -1,0 +1,63 @@
+import cv2
+import matplotlib.pyplot as plt
+import numpy
+%matplotlib widget
+cam=cv2.VideoCapture(0)
+def ishow (image) :
+    cv2.imshow('image',image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+_,img_webcam=cam.read()
+ishow(img_webcam)
+img=img_webcam
+def ishow (image) :
+    cv2.imshow('image',image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+_,img_webcam=cam.read()
+ishow(img_webcam)
+img=img_webcam
+def ishow (image) :
+    cv2.imshow('image',image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+gray=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+face_model=cv2.CascadeClassifier("haarcascade_frontalface_default.xml")
+face=face_model.detectMultiScale(
+    gray
+)
+plt.close
+plt.imshow(gray)
+plt.show
+x=face[0][0]
+y=face[0][1]
+x2=x+face[0][2]
+y2=y+face[0][3]
+img2=gray.copy()
+out1=cv2.rectangle(img2,(x,y),(x2,y2),(0,250,0),3)
+ishow(out1)
+loop = True
+
+while loop:
+    ret, img = cam.read()
+
+    if not ret:
+        print("Camera error")
+        break
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    face = face_model.detectMultiScale(gray)
+
+    imgout = img.copy()
+
+    for (x, y, w, h) in face:
+        cv2.rectangle(imgout, (x, y), (x + w, y + h), (0, 250, 0), 3)
+
+    cv2.imshow('sogand', imgout)
+
+    if cv2.waitKey(1) == ord('q'):
+        loop = False
+
+cam.release()
+cv2.destroyAllWindows()
