@@ -1,0 +1,26 @@
+import numpy as np
+import pandas as pd
+import seaborn as sns
+from sklearn import linear_model
+import sklearn.metrics as sm
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+df =pd.read_csv('co2 (2).csv')
+sns.countplot(x='out1',data=df)
+plt.subplots(figsize=(9,9))
+sns.heatmap(df.corr(),annot=True)
+x=df.drop("out1",axis=1)
+y=df.out1
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2)
+model=linear_model.LinearRegression()
+model.fit(x , y)
+prediction=model.predict([[4,2,8]])
+print(prediction)
+x=np.arange(0,10,0.1)
+y=x**2
+plt.plot(x,y)
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Y=X**2')
+plt.grid()
+plt.show()
