@@ -1,0 +1,51 @@
+def main () :
+    print ('Enter cantact details     :')
+    firstname=input('Firsy name       :')
+    lastname=input('last name         :')
+    email=input('Email adress         :')
+    company=input ('company           :')
+    phonenumber=input ('phone number  :')
+    address=input('address            :')
+def okay():
+    answer = input ("okay [yes/no]? ")
+    if answer.lower() in ["yes", "y","ok"] :
+        return True
+    else :
+        print("cancelled.")
+        exit(1)
+        vcf_file=f'{firstname.lower()}.vcf'
+
+    print(f'Will be writing vcard to :{vcf_file}')
+
+def make_vcard(
+
+    firstname,
+
+    lastname,
+
+    email,
+
+    company,
+
+    phonenumber,
+
+    address ) :
+    address_formatted = ';'.join ([p.strip()for p in address.split(',') ])
+    return[
+        'begin:vcard',
+        'VERSION:2.1',
+        f'N:{lastname}; {firstname}',
+        f',FN:{firstname} {lastname}'
+        f'ORG ;{company}' ,
+        f'EMAIL;PREF;INTERNET:{email}',
+        f'TEL;WORK;VOICE:{phonenumber}' ,
+        f'ADR;WORK;PREF:;;{address_formatted}',
+        f'rev:1',
+        'END:VCARD'
+    ]
+def write_vcard (f,vcard):
+    with open(f,'w') as f :
+        f.writelines([line+'\n' for line in vcard])
+if __name__=="__main__":
+
+     main()
