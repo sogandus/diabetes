@@ -1,0 +1,45 @@
+bazi = ['sang','kaqaz','qeychi']
+
+your_point = 0
+computer_point = 0
+import random
+
+game_conditional=True
+while (game_conditional) :
+ you= input ("choose one of them(sang,kaqaz,qeychi)")
+ if you == "0":
+    print("Exsit")
+    break
+ rand=random.randint(0,2)
+ computer=bazi[rand]
+ print ("computer_choose:",computer)
+ if you== 'sang' and computer=='kaqaz':
+    computer_point=computer_point+1
+if you== 'qeych' and  computer=='kaqaz' :
+    your_point=your_point+1
+
+if you== 'kaqaz' and computer=='qeychi':
+    computer_point=computer_point+1
+if you=='sang' and computer=='qeychi':
+    your_point=your_point+1
+if you=='kaqaz' and computer=='sang' :
+     your_point=your_point+1
+
+if you=='qeychi' and computer=='kaqaz' :
+     your_point=your_point+1
+
+if you=='qeychi' and computer=='sang':
+     computer_point=computer_point+1
+
+print("you :",your_point , '_' ,you)
+print("computer :", computer_point , '_' , computer)
+if your_point>=3 or computer_point>=3 :
+   game_conditional=False
+if your_point>computer_point :
+   print("you win !")
+else :
+   print("you lose :(")
+print("you :",your_point)
+print("computer :", computer_point)
+import tkinter
+print("tkinter is ready")
