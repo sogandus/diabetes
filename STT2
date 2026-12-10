@@ -1,0 +1,11 @@
+import speech_recognition as sr
+stt=sr.Recognizer()
+with sr.Microphone() as source: 
+    stt.pause_threshold = 1
+    audio = stt.listen(source)
+
+
+text=stt.recognize_google( audio, language='fa-Ir')
+print (text)
+if text == 'سلام' :
+    print ("سلام چطوری ")
