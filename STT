@@ -1,0 +1,11 @@
+import speech_recognition as sr
+from pydub import AudioSegment
+audio =
+AudioSegment.from_file("seda1.m4a")
+audio.export("seda1.wav", format="wav")
+stt=sr.Recognizer()
+seda=sr.AudioFile('seda1.wav')
+with seda as source:
+    audio=stt.record(source)
+text=stt.recognize_google( audio, language='fa-Ir')
+print (text)
